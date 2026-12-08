@@ -365,6 +365,24 @@ footer{
   .nav-toggle{display:flex}
 }
 @media(min-width:768px){.mob-menu{display:none!important}}
+/* aviso de reajuste */
+.aviso{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(24,16,10,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.aviso.open{opacity:1;visibility:visible}
+.aviso-box{position:relative;width:100%;max-width:400px;background:#fff;border-radius:18px;overflow:hidden;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);transform:translateY(14px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.aviso.open .aviso-box{transform:none}
+.aviso-top{background:var(--red);padding:22px 20px 18px}
+.aviso-top img{height:46px;filter:brightness(0) invert(1)}
+.aviso-tag{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:99px;background:#fff;color:var(--red);font:800 11px/1.2 var(--font-b);letter-spacing:.08em;text-transform:uppercase}
+.aviso-body{padding:22px 24px 24px}
+.aviso-title{font:900 22px/1.2 var(--font-d);color:var(--text);margin:0 0 10px}
+.aviso-text{font-size:14.5px;line-height:1.55;color:#4a3d2c;margin:0 0 8px}
+.aviso-text strong{color:var(--red)}
+.aviso-thanks{font-size:13px;color:var(--muted);margin:0 0 20px}
+.aviso-btns{display:flex;flex-direction:column;gap:10px}
+.aviso-btn{display:block;padding:13px 16px;border-radius:12px;font:700 14.5px/1.2 var(--font-b);text-decoration:none;cursor:pointer;border:0}
+.aviso-btn--main{background:var(--red);color:#fff}
+.aviso-btn--wa{background:#fff;color:var(--text);border:1.5px solid var(--border)}
+.aviso-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:34px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -693,6 +711,39 @@ footer{
   dots.forEach(function(d){d.addEventListener('click',function(){go(+d.dataset.idx);reset()})});
   function reset(){clearInterval(timer);timer=setInterval(function(){go(cur+1)},4000)}
   reset();
+})();
+</script>
+<div class="aviso" id="aviso" role="dialog" aria-modal="true" aria-labelledby="aviso-title" aria-hidden="true">
+  <div class="aviso-box">
+    <div class="aviso-top">
+      <button class="aviso-x" type="button" aria-label="Fechar aviso" data-fechar>&times;</button>
+      <img src="mq75cp6e-logo.svg" alt="Fábrica Santtini">
+      <div><span class="aviso-tag">Aviso aos clientes</span></div>
+    </div>
+    <div class="aviso-body">
+      <h2 class="aviso-title" id="aviso-title">Reajuste na linha de assados</h2>
+      <p class="aviso-text">A partir de <strong>01/12</strong>, a nossa linha de <strong>Assados Congelados</strong> teve um pequeno reajuste de valores.</p>
+      <p class="aviso-thanks">Agradecemos a compreensão e a preferência de sempre!</p>
+      <div class="aviso-btns">
+        <a class="aviso-btn aviso-btn--main" href="#linha-assados" data-fechar>Ver os assados</a>
+        <a class="aviso-btn aviso-btn--wa" href="https://wa.me/5541999168377" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var av=document.getElementById('aviso');
+  if(!av)return;
+  try{if(sessionStorage.getItem('aviso-reajuste-assados'))return}catch(e){}
+  function fechar(){av.classList.remove('open');av.setAttribute('aria-hidden','true');try{sessionStorage.setItem('aviso-reajuste-assados','1')}catch(e){}}
+  setTimeout(function(){av.classList.add('open');av.setAttribute('aria-hidden','false')},600);
+  av.addEventListener('click',function(e){
+    var ir=e.target.closest('a[href^="#"]');
+    if(ir){e.preventDefault();fechar();var alvo=document.querySelector(ir.getAttribute('href'));if(alvo)alvo.scrollIntoView({behavior:'smooth'});return}
+    if(e.target===av||e.target.closest('[data-fechar]'))fechar();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar()});
 })();
 </script>
 </body>
